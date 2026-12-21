@@ -1,0 +1,4 @@
+interface:
+  display_name: "三分钟讲透一本书"
+  short_description: "从全书提炼讲解词，制作无声动态板书、独立字幕与视频号文案"
+  default_prompt: "请用 $book-to-video 把这本书做成三分钟无声板书视频，单独交付 SRT，留给剪映配音。"

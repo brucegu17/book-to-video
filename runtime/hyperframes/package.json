@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "gsap": "3.14.2",
+    "hyperframes": "0.8.34"
+  },
+  "name": "book-to-video-hyperframes",
+  "version": "1.0.0",
+  "private": true
+}
