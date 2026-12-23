@@ -1,4 +1,4 @@
 interface:
   display_name: "三分钟讲透一本书"
-  short_description: "从全书提炼讲解词，制作无声动态板书、独立字幕与视频号文案"
-  default_prompt: "请用 $book-to-video 把这本书做成三分钟无声板书视频，单独交付 SRT，留给剪映配音。"
+  short_description: "从全书到动态板书，支持无声稿及剪映配音、实声同步、无框动态关键词字幕"
+  default_prompt: "请用 $book-to-video 按已确认的风格制作讲书视频，有声版采用阳光播客男、实声同步和无框动态关键词字幕，先给我看样片。"

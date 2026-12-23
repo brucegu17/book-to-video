@@ -10,10 +10,20 @@ def stamp(f):
     t=round(f*1000/30)
     return f'00:{t//60000:02}:{t//1000%60:02},{t%1000:03}'
 def dump(p,obj): p.write_text(json.dumps(obj,ensure_ascii=False,indent=2),encoding='utf-8')
+def moments_text(d):
+    lines=d.get('moments',d['promotion'])
+    tags=d.get('moments_tags',d['tags'])
+    require(isinstance(lines,list) and len(lines)==2 and all(isinstance(x,str) and x.strip() for x in lines),'朋友圈正文需要两句')
+    require(isinstance(tags,list) and tags and all(isinstance(x,str) and x.strip().lstrip('#') for x in tags),'请检查朋友圈关键词')
+    if 'moments_tags' in d:
+        require(3<=len(tags)<=5,'朋友圈关键词请选 3 至 5 个')
+    return '\n\n'.join(x.strip() for x in lines)+'\n\n'+' '.join('#'+x.strip().lstrip('#') for x in tags)+'\n'
+
 def plan(d,preview=False):
     short(d['book'],18)
     require(d['coverage'].strip() and d['author'].strip() and d['outline'],'缺来源或提纲')
     require(len(d['promotion'])==2 and d['tags'],'写两句推荐和标签')
+    moments_text(d)
     pages=d['scenes']; require(2<=len(pages)<=24,'检查页数')
     targets=[]; weights=[]; gaps=[]
     for s in pages:
@@ -83,3 +93,4 @@ def export(d,t,out):
         notes.append('| 起点 | 讲解词 | 依次板书 |\n|---|---|---|\n'+'\n'.join(f"| {stamp(q['in'])} | {q['text']} | "+'、'.join(x for n,x in sorted(events) if int(n)==j+1)+' |' for j,q in enumerate(s['cues'])))
     (out/'分镜与依据.md').write_text('\n\n'.join(notes)+'\n',encoding='utf-8')
     (out/'视频号文案.txt').write_text('\n'.join(d['promotion'])+'\n\n'+' '.join('#'+x.lstrip('#') for x in d['tags'])+'\n',encoding='utf-8')
+    (out/'朋友圈文案.txt').write_text(moments_text(d),encoding='utf-8')
