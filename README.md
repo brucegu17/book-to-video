@@ -2,7 +2,15 @@
 
 把中文书籍、长文或已审定的讲稿，做成一段 180 秒的无声动态板书视频和独立 SRT。也支持按剪映实声调整画面、生成无框动态关键词字幕，并提供两句话的朋友圈文案和关键词。
 
-## 使用
+## English video workflow · 英文视频
+
+Create a 30-second narrated preview, then continue from the approved recording. The [English workflow](references/english.md) covers script adaptation, timed diagrams, word-level captions, two narrated MP4s, SRT and X post copy. The local finishing script requires an existing timed board, audio and reviewed cues. Voice generation and transcription are separate.
+
+> 用 $book-to-video 将这期制作分享改成全英文。保留第一人称和动态板书，用明快的美式男声，先做 30 秒样片，确认后再做全片。另给 X 英文文案。
+
+英文版使用与技能相同的安装方式。合轨脚本另外需要 Pillow（在所用 Python 环境运行 `python3 -m pip install Pillow`）和 Arial Bold 或指定的英文字体。可选配音与识别服务按本机可用情况选择。公开仓库不含原声、账号信息和旧项目。
+
+## 中文版使用
 
 在 Codex 对话中提供原文或文件路径，再输入
 

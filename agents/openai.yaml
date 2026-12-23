@@ -1,4 +1,4 @@
 interface:
   display_name: "三分钟讲透一本书"
-  short_description: "从全书到动态板书，支持无声稿及剪映配音、实声同步、无框动态关键词字幕"
-  default_prompt: "请用 $book-to-video 按已确认的风格制作讲书视频，有声版采用阳光播客男、实声同步和无框动态关键词字幕，先给我看样片。"
+  short_description: "中英文讲书与制作分享，支持样片续做、实声同步板书、动态字幕及 X 发布素材"
+  default_prompt: "请用 $book-to-video 按已确认的风格制作讲书视频，按目标语言选择配音，保持样片音色和语速，按实声同步板书和关键词字幕，先给我看样片。"
